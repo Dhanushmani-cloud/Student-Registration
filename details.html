@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Details</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="form-container">
+    <h1>📘 Student Details</h1>
+    <div class="details-card" id="details"></div>
+    <button onclick="goBack()" class="btn">Back to Registration</button>
+  </div>
+
+  <script>
+    const student = JSON.parse(localStorage.getItem('student'));
+    const detailsDiv = document.getElementById('details');
+
+    if (student) {
+      detailsDiv.innerHTML = `
+        <p><strong>Name:</strong> ${student.name}</p>
+        <p><strong>Roll No:</strong> ${student.roll}</p>
+        <p><strong>Email:</strong> ${student.email}</p>
+        <p><strong>Phone:</strong> ${student.phone}</p>
+        <p><strong>Department:</strong> ${student.dept}</p>
+        <p><strong>Year:</strong> ${student.year}</p>
+      `;
+    } else {
+      detailsDiv.innerHTML = `<p>No student data found.</p>`;
+    }
+
+    function goBack() {
+      window.location.href = "register.html";
+    }
+  </script>
+</body>
+</html>
